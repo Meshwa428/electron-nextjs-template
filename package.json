@@ -1,0 +1,101 @@
+{
+  "name": "electron-next-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Electron + Next.js + SQLite Boilerplate",
+  "main": "electron/main.js",
+  "scripts": {
+    "postinstall": "electron-builder install-app-deps",
+    "dev": "concurrently \"npm run next:dev\" \"wait-on tcp:3000 && npm run electron:dev\"",
+    "next:dev": "next dev",
+    "next:build": "next build",
+    "next:start": "next start",
+    "build:main": "tsc -p tsconfig.main.json",
+    "electron:dev": "npm run build:main && electron .",
+    "electron:build": "npm run next:build && npm run build:main && electron-builder",
+    "dist:win": "electron-builder --win nsis",
+    "dist:win-portable": "electron-builder --win portable",
+    "migrate:create": "node scripts/create-migration.js"
+  },
+  "license": "MIT",
+  "build": {
+    "appId": "com.template.app",
+    "productName": "Electron Template",
+    "files": [
+      "electron/**/*",
+      "electron/database/migrations/*.sql",
+      "preload.js",
+      "package.json",
+      "out/**/*",
+      "public/*/"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "license": "LICENSE"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "keywords": [],
+  "author": "",
+  "bugs": {
+    "url": ""
+  },
+  "homepage": "",
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^24.10.2",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "autoprefixer": "^10.4.22",
+    "concurrently": "^8.2.2",
+    "electron": "^39.2.6",
+    "electron-builder": "^26.0.12",
+    "next": "^16.0.8",
+    "postcss": "^8.5.6",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.9.3",
+    "wait-on": "^9.0.3"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^5.2.2",
+    "@radix-ui/react-dialog": "^1.1.15",
+    "@radix-ui/react-label": "^2.1.8",
+    "@radix-ui/react-menubar": "^1.1.16",
+    "@radix-ui/react-popover": "^1.1.15",
+    "@radix-ui/react-scroll-area": "^1.2.10",
+    "@radix-ui/react-select": "^2.2.6",
+    "@radix-ui/react-slot": "^1.2.4",
+    "@radix-ui/react-switch": "^1.2.6",
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.5.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "date-fns": "^4.1.0",
+    "electron-serve": "^3.0.0",
+    "lucide-react": "^0.556.0",
+    "next-themes": "^0.4.6",
+    "node-machine-id": "^1.1.12",
+    "react-day-picker": "^9.12.0",
+    "react-hook-form": "^7.68.0",
+    "react-to-print": "^3.2.0",
+    "sonner": "^2.0.7",
+    "tailwind-merge": "^3.4.0",
+    "tailwindcss-animate": "^1.0.7",
+    "zod": "^4.1.13"
+  }
+}

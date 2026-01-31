@@ -1,0 +1,50 @@
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+
+dist/
+out/
+build/
+win-unpacked/
+*.exe
+*.msi
+*.dmg
+*.app
+*.AppImage
+
+# Electron Builder cache
+.electron-builder/
+
+# Temporary build files
+*.asar
+*.asar.unpacked/
+
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
+
+logs/
+*.log
+
+.env
+.env.*
+.next/
+GEMINI.md
+tsconfig.main.tsbuildinfo
+conductor/
+*.map
+
+# Compiled Electron files
+electron/**/*.js
+electron/**/*.js.map
+*.tsbuildinfo
+
+# Licensing Secrets
+firebase-service-account.json
+scripts/encrypt-creds.js
+new_users.json
